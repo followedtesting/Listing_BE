@@ -19,8 +19,7 @@ class PwCIndiaPortalAdapter(BaseJobAdapter):
     Target URL: https://www.pwc.in/careers/experienced-jobs.html
 
     Search / Filter Criteria:
-      - Searches for "Developer" in the job table search bar.
-      - Filters and extracts only those listings matching "Developer".
+      - Filters embedded job table dataset for titles matching "Developer" or "Engineer".
 
     Platform & Data Architecture:
       - Platform: PwC Careers / Adobe Experience Manager + Workday Integration
@@ -35,7 +34,7 @@ class PwCIndiaPortalAdapter(BaseJobAdapter):
 
     TARGET_URL = "https://www.pwc.in/careers/experienced-jobs.html"
     BASE_URL = "https://www.pwc.in"
-    SEARCH_KEYWORD = "developer"
+    SEARCH_KEYWORDS = ("developer", "engineer")
 
     @property
     def portal_id(self) -> str:
@@ -46,7 +45,7 @@ class PwCIndiaPortalAdapter(BaseJobAdapter):
         return "PwC India Careers Portal"
 
     def _parse_job_data(self, raw_items: List[Dict[str, Any]], seen_ids: Set[str]) -> List[JobListing]:
-        """Filters items for the search keyword ('developer') and converts to JobListing objects."""
+        """Filters items for SEARCH_KEYWORDS ('developer', 'engineer') and converts to JobListing objects."""
         listings: List[JobListing] = []
 
         for item in raw_items:
@@ -59,8 +58,8 @@ class PwCIndiaPortalAdapter(BaseJobAdapter):
             if not title:
                 continue
 
-            # Filter for "Developer" in the title (matches table search behaviour)
-            if self.SEARCH_KEYWORD not in title.lower():
+            title_lower = title.lower()
+            if not any(kw in title_lower for kw in self.SEARCH_KEYWORDS):
                 continue
 
             job_id = job_req_id or title
@@ -188,12 +187,11 @@ class PwCIndiaPortalAdapter(BaseJobAdapter):
                         )
                         return listings
 
-                # Attempt 2: Wait for table and use bootstrapTable search
+                # Attempt 2: Wait for table and fetch full dataset from bootstrapTable
                 await page.wait_for_selector("#wdresults", timeout=15000)
                 table_data = await page.evaluate(
                     """() => {
                         if (window.$ && $("#wdresults").data("bootstrap.table")) {
-                            $("#wdresults").bootstrapTable("resetSearch", "Developer");
                             return $("#wdresults").bootstrapTable("getData");
                         }
                         return null;
@@ -229,7 +227,7 @@ class PwCIndiaPortalAdapter(BaseJobAdapter):
             listings = await self._scrape_curl()
             if listings:
                 logger.info(
-                    f"[{self.portal_id}] Successfully extracted {len(listings)} Developer listings via curl_cffi"
+                    f"[{self.portal_id}] Successfully extracted {len(listings)} Developer/Engineer listings via curl_cffi"
                 )
                 return listings
             logger.warning(f"[{self.portal_id}] curl_cffi returned 0 listings, falling back to Playwright")
@@ -239,7 +237,7 @@ class PwCIndiaPortalAdapter(BaseJobAdapter):
         try:
             listings = await self._scrape_playwright()
             logger.info(
-                f"[{self.portal_id}] Playwright fallback finished with {len(listings)} Developer listings"
+                f"[{self.portal_id}] Playwright fallback finished with {len(listings)} Developer/Engineer listings"
             )
         except Exception as e:
             logger.error(f"[{self.portal_id}] Playwright fallback failed: {e}")

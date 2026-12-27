@@ -135,6 +135,38 @@ from adapters.samsung_portal import SamsungPortalAdapter
 from adapters.hdfc_bank_portal import HDFCBankPortalAdapter
 from adapters.commbank_portal import CommBankPortalAdapter
 from adapters.pega_portal import PegaPortalAdapter
+from adapters.rategain_portal import RateGainPortalAdapter
+from adapters.infoedge_portal import InfoEdgePortalAdapter
+from adapters.makemytrip_portal import MakeMyTripPortalAdapter
+from adapters.fynd_portal import FyndPortalAdapter
+from adapters.sap_portal import SAPPortalAdapter
+from adapters.lowes_portal import LowesPortalAdapter
+from adapters.walmart_portal import WalmartPortalAdapter
+from adapters.epam_portal import EPAMPortalAdapter
+from adapters.quantiphi_portal import QuantiphiPortalAdapter
+from adapters.accenture_portal import AccenturePortalAdapter
+from adapters.sigmoid_portal import SigmoidPortalAdapter
+from adapters.whatfix_portal import WhatfixPortalAdapter
+from adapters.moengage_portal import MoEngagePortalAdapter
+from adapters.highradius_portal import HighRadiusPortalAdapter
+from adapters.darwinbox_portal import DarwinboxPortalAdapter
+from adapters.myntra_portal import MyntraPortalAdapter
+from adapters.lenskart_portal import LenskartPortalAdapter
+from adapters.navi_portal import NaviPortalAdapter
+from adapters.ubs_portal import UBSPortalAdapter
+from adapters.philips_portal import PhilipsPortalAdapter
+from adapters.griddynamics_portal import GridDynamicsPortalAdapter
+from adapters.impetus_portal import ImpetusPortalAdapter
+from adapters.deloitte_usi_portal import DeloitteUSIPortalAdapter
+from adapters.tredence_portal import TredencePortalAdapter
+from adapters.uniphore_portal import UniphorePortalAdapter
+from adapters.observe_ai_portal import ObserveAIPortalAdapter
+from adapters.amagi_portal import AmagiPortalAdapter
+from adapters.qualcomm_portal import QualcommPortalAdapter
+from adapters.deutsche_bank_portal import DeutscheBankPortalAdapter
+from adapters.fidelity_portal import FidelityPortalAdapter
+from adapters.tesco_portal import TescoPortalAdapter
+from adapters.inmobi_portal import InMobiPortalAdapter
 
 logger = logging.getLogger(__name__)
 
@@ -271,6 +303,38 @@ ALL_ADAPTER_CLASSES: List[Type[BaseJobAdapter]] = [
     HDFCBankPortalAdapter,
     CommBankPortalAdapter,
     PegaPortalAdapter,
+    RateGainPortalAdapter,
+    InfoEdgePortalAdapter,
+    MakeMyTripPortalAdapter,
+    FyndPortalAdapter,
+    SAPPortalAdapter,
+    LowesPortalAdapter,
+    WalmartPortalAdapter,
+    EPAMPortalAdapter,
+    QuantiphiPortalAdapter,
+    AccenturePortalAdapter,
+    SigmoidPortalAdapter,
+    WhatfixPortalAdapter,
+    MoEngagePortalAdapter,
+    HighRadiusPortalAdapter,
+    DarwinboxPortalAdapter,
+    MyntraPortalAdapter,
+    LenskartPortalAdapter,
+    NaviPortalAdapter,
+    UBSPortalAdapter,
+    PhilipsPortalAdapter,
+    GridDynamicsPortalAdapter,
+    ImpetusPortalAdapter,
+    DeloitteUSIPortalAdapter,
+    TredencePortalAdapter,
+    UniphorePortalAdapter,
+    ObserveAIPortalAdapter,
+    AmagiPortalAdapter,
+    QualcommPortalAdapter,
+    DeutscheBankPortalAdapter,
+    FidelityPortalAdapter,
+    TescoPortalAdapter,
+    InMobiPortalAdapter,
 ]
 
 # Build dictionary mapping portal_id to adapter class
